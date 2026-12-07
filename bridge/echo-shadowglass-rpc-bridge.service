@@ -1,0 +1,17 @@
+[Unit]
+Description=ShadowGlass REST->RPC bridge shim (claude.shadowglass.* caps -> relay :9780)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=forge
+WorkingDirectory=/home/forge/services/shadowglass-bridge
+EnvironmentFile=/etc/echo/shadowglass-bridge.env
+ExecStart=/usr/bin/python3 /home/forge/services/shadowglass-bridge/sg_rpc_bridge.py
+Restart=always
+RestartSec=5
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target
